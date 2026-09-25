@@ -1,10 +1,13 @@
-public class ProjectSix {
+public class ProjectSeven {
         public static void main(String[] args) {
                 int numberOne = Integer.parseInt(args[0]);
                 int numberTwo = Integer.parseInt(args[1]);
                 int numberThree = Integer.parseInt(args[2]);
 
-                if (numberOne > numberTw) {
+                int max;
+                int median;
+
+                if (numberOne > numberTwo) {
                         max = numberOne;
 
                         if (numberTwo > numberThree) {

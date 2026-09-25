@@ -4,7 +4,7 @@ public class ProjectSix {
                 int numberTwo = Integer.parseInt(args[1]);
 		int numberThree = Integer.parseInt(args[2]);
 
-                int max;
+		int max;
 		int median;
 
 		if (numberOne > numberTwo && numberOne > numberThree) {
@@ -33,7 +33,7 @@ public class ProjectSix {
 			}
 		}
 
-                System.out.println("Максимальное: " + max);
+		System.out.println("Максимальное: " + max);
 		System.out.println("Медиана: " + median);
         }
 }
