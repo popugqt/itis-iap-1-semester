@@ -167,10 +167,53 @@ class TaskManager {
     }
 
     public void taskEight() {
+        int n = this.scr.nextInt();
+        int maxResult = 0;
+        int maxNumberResult = 0;
+        int localResult;
+        int fakeI;
 
+        for (int i=1; i<=n; i++) {
+            localResult = 0;
+            fakeI = i;
+            
+            while (fakeI>1) {
+                localResult += fakeI%10;
+                fakeI /= 10;
+            }
+
+            if (localResult > maxResult) {
+                maxResult = localResult;
+                maxNumberResult = i;
+            }
+        }
+
+        System.out.println(maxNumberResult);
+        System.out.println("Сумма цифр: " + maxResult);
     }
 
     public void taskNine() {
+        int n = this.scr.nextInt();
+        int maxNumber = 0;
+        int maxNumberOfDel = 0;
+        int localNumberOfDel;
 
+        for (int i=1; i<=n; i++) {
+            localNumberOfDel = 0;
+
+            for (int j=1; j<=i; j++) {
+                if (i%j==0) {
+                    localNumberOfDel += 1;
+                }
+            }
+
+            if (localNumberOfDel > maxNumberOfDel) {
+                maxNumber = i;
+                maxNumberOfDel = localNumberOfDel;
+            }
+        }
+
+        System.out.println(maxNumber);
+        System.out.println("Количество делителей: " + maxNumberOfDel);
     }
 }
