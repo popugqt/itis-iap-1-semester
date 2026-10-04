@@ -184,15 +184,24 @@ class TaskManager {
 
     public void taskEight() {
         int n = this.scr.nextInt();
+        int fakeNumber;
+        int spaceCount;
+        int symblCount;
 
         for (int i=1; i<=n; i++) {
             String spaces = "";
             String str = "";
-            int spaceCount;
-            int symblCount;
+
+            fakeNumber = i<=n/2+1 ? i : n-i+1;
+            spaceCount = n-2-fakeNumber;
+            symblCount = 2*fakeNumber-1;
 
             for (int j=1; j<=n; j++) {
-                
+                if (j <= symblCount) {
+                    str += "*";
+                } if (j <= spaceCount) {
+                    spaces += " ";
+                }
             }
 
             System.out.println(spaces + str);
