@@ -10,45 +10,16 @@ public class HomeWork {
         TaskManager tasks = new TaskManager();
 
         switch (taskNumber) {
-            case 1:
-                tasks.taskOne();
-                return;
-            
-            case 2:
-                tasks.taskTwo();
-                return;
-            
-            case 3:
-                tasks.taskThree();
-                return;
-            
-            case 4:
-                tasks.taskFour();
-                return;
-            
-            case 5:
-                tasks.taskFive();
-                return;
-            
-            case 6:
-                tasks.taskSix();
-                return;
-            
-            case 7:
-                tasks.taskSeven();
-                return;
-            
-            case 8:
-                tasks.taskEight();
-                return;
-            
-            case 9:
-                tasks.taskNine();
-                return;
-            
-            default:
-                System.out.println("Вы указали неверный номер задания");;
-                return;
+            case 1 -> tasks.taskOne();
+            case 2 -> tasks.taskTwo();
+            case 3 -> tasks.taskThree();
+            case 4 -> tasks.taskFour();
+            case 5 -> tasks.taskFive();
+            case 6 -> tasks.taskSix();
+            case 7 -> tasks.taskSeven();
+            case 8 -> tasks.taskEight();
+            case 9 -> tasks.taskNine();
+            default -> System.out.println("Вы указали неверный номер задания");
         }
     }
 }
