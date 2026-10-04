@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class HomeWork {
     public static void main(String[] args) {
         if (args.length == 0) {
-            System.out.println("Укажите номер задания: java HomeWork taskNumber");
+            System.out.println("Домашняя работа №4\nУкажите номер задания: java HomeWork taskNumber");
         }
 
         int taskNumber = Integer.parseInt(args[0]);
