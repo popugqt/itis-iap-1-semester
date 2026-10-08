@@ -60,13 +60,26 @@ class TaskManager {
         int result = 0;
         int localNumber = n;
         int currentNumber;
+        int numberLength = 0;
+
+        while (localNumber>0) {
+            numberLength++;
+            localNumber /= 10;
+        }
+
+        localNumber = n;
 
         while (localNumber>0) {
             currentNumber = localNumber%10;
-            currentNumber *= currentNumber*currentNumber;
+            int currentResult = 1;
+
             localNumber /= 10;
 
-            result += currentNumber;
+            for(int i=0; i<numberLength; i++) {
+                currentResult *= currentNumber;
+            }
+
+            result += currentResult;
         }
 
         System.out.println(n==result);
