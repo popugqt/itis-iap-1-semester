@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class ClassWork {
     public static void main(String[] args) {
         if (args.length == 0) {
-            System.out.println("Классная работа №...\nУкажите номер задания: java ClassWork taskNumber");
+            System.out.println("Классная работа №5\nУкажите номер задания: java ClassWork taskNumber");
         }
 
         int taskNumber = Integer.parseInt(args[0]);
