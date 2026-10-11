@@ -27,6 +27,7 @@ public class HomeWork {
 class TaskManager {
     public Scanner scr = new Scanner(System.in);
 
+    // O(n)
     public void taskOne() {
         int n = this.scr.nextInt();
         long result = 1;
@@ -38,6 +39,7 @@ class TaskManager {
         System.out.println(result);
     }
 
+    // O(n^2)
     public void taskTwo() {
         int n = this.scr.nextInt();
         long result = 0;
@@ -55,6 +57,7 @@ class TaskManager {
         System.out.println(result);
     }
 
+    // O(n^2)
     public void taskThree() {
         int n = this.scr.nextInt();
         int result = 0;
@@ -85,31 +88,37 @@ class TaskManager {
         System.out.println(n==result);
     }
 
+    // O(n^2)
     public void taskFour() {
         int n = this.scr.nextInt();
-        String str = "*";
 
         for (int i=1; i<=n; i++) {
-            System.out.println(str);
+            for (int j=1; j<=n; j++) {
+                if (i >= j) {
+                    System.out.print("*");
+                }
+            }
 
-            str += "*";
+            System.out.println();
         }
     }
 
+    // O(n^2)
     public void taskFive() {
         int n = this.scr.nextInt();
-        String result = "*";
 
-        for (int i=1; i<=n; i++) {
-            String spaces = "";
-
-            for (int j=1; j<=(n-i); j++) {
-                spaces += " ";
+        for (int i=0; i<=n; i++) {
+            for (int j=1; j<=2*n; j++) {
+                if (j <= n-i+1) {
+                    System.out.print(" ");
+                } else if (j <= n+i) {
+                    System.out.print("*");
+                } else {
+                    break;
+                }
             }
-            
-            System.out.println(spaces + result);
 
-            result += "**";
+            System.out.println();
         }
     }
 
