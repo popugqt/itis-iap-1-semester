@@ -165,9 +165,9 @@ class TaskManager {
         int fakeI;
 
         for (int i=0; i<n; i++) {
-            for (int j=1; j<=n; j++) {
-                fakeI = i<=n/2?i:n-i-1;
+            fakeI = i<=n/2?i:n-i-1;
 
+            for (int j=1; j<=n; j++) {
                 if (j<=n/2-fakeI) {
                     System.out.print(" ");
                 } else if (j<=n/2+fakeI+1) {
@@ -183,34 +183,22 @@ class TaskManager {
 
     public void taskNine() {
         int n = this.scr.nextInt();
-        int spaceCount;
-        int fakeNumber;
-        String centerLine = "";
-
-        for (int i=1; i<=(2*n-1); i++) {
-            centerLine += "*";
-        }
+        int fakeI;
 
         for (int i=1; i<=2*n-1; i++) {
-            if (i==n) {
-                System.out.println(centerLine);
-                continue;
-            }
+            fakeI = i<=n?i:2*n-i;
 
-            fakeNumber = i<=n ? i : 2*n-i;
-            spaceCount = 2*n-1-2*fakeNumber;
-
-            String str = "";
-            String spaces = "";
             for (int j=1; j<=2*n-1; j++) {
-                if (j <= fakeNumber) {
-                    str += "*";
-                } if (j <= spaceCount) {
-                    spaces += " ";
+                if (j <= fakeI) {
+                    System.out.print("*");
+                } else if (j-fakeI <= 2*n-2*fakeI-1) {
+                    System.out.print(" ");
+                } else {
+                    System.out.print("*");
                 }
             }
 
-            System.out.println(str + spaces + str);
+            System.out.println();
         }
     }
 }
