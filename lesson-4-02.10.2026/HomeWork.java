@@ -87,141 +87,118 @@ class TaskManager {
 
     public void taskFour() {
         int n = this.scr.nextInt();
-        String str = "*";
 
         for (int i=1; i<=n; i++) {
-            System.out.println(str);
+            for (int j=1; j<=n; j++) {
+                if (i >= j) {
+                    System.out.print("*");
+                }
+            }
 
-            str += "*";
+            System.out.println();
         }
     }
 
     public void taskFive() {
         int n = this.scr.nextInt();
-        String result = "*";
 
-        for (int i=1; i<=n; i++) {
-            String spaces = "";
-
-            for (int j=1; j<=(n-i); j++) {
-                spaces += " ";
+        for (int i=0; i<=n; i++) {
+            for (int j=1; j<=2*n; j++) {
+                if (j <= n-i+1) {
+                    System.out.print(" ");
+                } else if (j <= n+i) {
+                    System.out.print("*");
+                } else {
+                    break;
+                }
             }
-            
-            System.out.println(spaces + result);
 
-            result += "**";
+            System.out.println();
         }
     }
 
     public void taskSix() {
         int n = this.scr.nextInt();
-        String spaces = "";
-        String str = "";
 
         for (int i=1; i<=n; i++) {
-            str += "*";
-
-            if (i<=n/2) {
-                spaces += " ";
+            for (int j=1; j<=n; j++) {
+                if (i==n/2+1 | j==n/2+1) {
+                    System.out.print("*");
+                } else if (j<=n/2) {
+                    System.out.print(" ");
+                } else {
+                    break;
+                }
             }
-        }
 
-        for (int i=1; i<=n; i++) {
-            if (i == (n/2 + 1)) {
-                System.out.println(str);
-            } else {
-                System.out.println(spaces + "*");
-            }
+            System.out.println();
         }
     }
 
     public void taskSeven() {
         int n = this.scr.nextInt();
+        int start = 1;
+        int stop = n;
 
         for (int i=1; i<=n; i++) {
-            String leftSpaces = "";
-            String centerSpaces = "";
-            int leftSpaceCount = 0;
-            int centerSpaceCount = 0;
+            for (int j=1; j<=stop; j++) {
+                if (j==start | j==stop) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
 
-            if (i-1<n/2) {
-                leftSpaceCount = i-1;
-                centerSpaceCount = n-2*i;
-            } else if (i-1==n/2) {
-                leftSpaceCount = i-1;
+            if (i >= n/2+1) {
+                start--;
+                stop++;
             } else {
-                leftSpaceCount = n-i;
-                centerSpaceCount = n-2*leftSpaceCount-2;
+                start++;
+                stop--;
             }
-
-            for (int j=1; j<=leftSpaceCount; j++) {
-                leftSpaces += " ";
-            }
-
-            for (int j=1; j<=centerSpaceCount; j++) {
-                centerSpaces += " ";
-            }
-
-            System.out.println(leftSpaces + "*" + centerSpaces + (centerSpaceCount != 0 ? "*" : ""));
+            System.out.println();
         }
     }
 
     public void taskEight() {
         int n = this.scr.nextInt();
-        int fakeNumber;
-        int spaceCount;
-        int symblCount;
+        int fakeI;
 
-        for (int i=1; i<=n; i++) {
-            String spaces = "";
-            String str = "";
-
-            fakeNumber = i<=n/2+1 ? i : n-i+1;
-            spaceCount = n-2-fakeNumber;
-            symblCount = 2*fakeNumber-1;
+        for (int i=0; i<n; i++) {
+            fakeI = i<=n/2?i:n-i-1;
 
             for (int j=1; j<=n; j++) {
-                if (j <= symblCount) {
-                    str += "*";
-                } if (j <= spaceCount) {
-                    spaces += " ";
+                if (j<=n/2-fakeI) {
+                    System.out.print(" ");
+                } else if (j<=n/2+fakeI+1) {
+                    System.out.print("*");
+                } else {
+                    break;
                 }
             }
 
-            System.out.println(spaces + str);
+            System.out.println();
         }
     }
 
     public void taskNine() {
         int n = this.scr.nextInt();
-        int spaceCount;
-        int fakeNumber;
-        String centerLine = "";
-
-        for (int i=1; i<=(2*n-1); i++) {
-            centerLine += "*";
-        }
+        int fakeI;
 
         for (int i=1; i<=2*n-1; i++) {
-            if (i==n) {
-                System.out.println(centerLine);
-                continue;
-            }
+            fakeI = i<=n?i:2*n-i;
 
-            fakeNumber = i<=n ? i : 2*n-i;
-            spaceCount = 2*n-1-2*fakeNumber;
-
-            String str = "";
-            String spaces = "";
             for (int j=1; j<=2*n-1; j++) {
-                if (j <= fakeNumber) {
-                    str += "*";
-                } if (j <= spaceCount) {
-                    spaces += " ";
+                if (j <= fakeI) {
+                    System.out.print("*");
+                } else if (j-fakeI <= 2*n-2*fakeI-1) {
+                    System.out.print(" ");
+                } else {
+                    System.out.print("*");
                 }
             }
 
-            System.out.println(str + spaces + str);
+            System.out.println();
         }
     }
 }
