@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class ClassWork {
     public static void main(String[] args) {
@@ -27,15 +28,136 @@ public class ClassWork {
 class TaskManager {
     public Scanner scr = new Scanner(System.in);
 
-    public void taskOne() {}
+    public int getMaxValue(int[] arr) {
+        int maxNumber;
 
-    public void taskTwo() { }
+        if (arr.length == 0) {
+            return 0;
+        }
 
-    public void taskThree() {}
+        maxNumber = arr[0];
+        for (int i=1; i<arr.length; i++) {
+            if (arr[i] > maxNumber) {
+                maxNumber = arr[i];
+            }
+        }
 
-    public void taskFour() {}
+        return maxNumber;
+    }
 
-    public void taskFive() {}
+    public int[] getMaxValueWithIndx(int[] arr) {
+        int maxNumber;
+        int maxNumberIndx = 0;
+
+        if (arr.length == 0) {
+            return new int[]{0, 0};
+        }
+
+        maxNumber = arr[0];
+        for (int i=1; i<arr.length; i++) {
+            if (arr[i] > maxNumber) {
+                maxNumber = arr[i];
+                maxNumberIndx = i;
+            }
+        }
+
+        return new int[]{maxNumber, maxNumberIndx};
+    }
+
+    public int[] fillArray(int n) {
+        int[] arr = new int[n];
+
+        for (int i=0; i<n; i++) {
+            arr[i] = scr.nextInt();
+        }
+
+        return arr;
+    }
+
+    public int[] copyArray(int[] arr) {
+        int[] newArr = new int[arr.length];
+        
+        for (int i=0; i<arr.length; i++) {
+            newArr[i] = arr[i];
+        }
+
+        return newArr;
+    }
+
+    public void printArrayWithoutBorders (int[] arr) {
+        for (int i=0; i<arr.length; i++) {
+            System.out.print(arr[i] + (i+1==arr.length?"":" "));
+        }
+    }
+
+    public void taskOne() {
+        int n = scr.nextInt();
+        int arr[] = fillArray(n);
+
+        int[] maxNumberWithIndx = getMaxValueWithIndx(arr);
+
+        System.out.println("Максимум: " + maxNumberWithIndx[0]);
+        System.out.println("Индекс: " + maxNumberWithIndx[1]);
+    }
+
+    public void taskTwo() {
+        int n = scr.nextInt();
+        int arr[] = fillArray(n);
+        int negativeCount = 0;
+
+        for (int number : arr) {
+            if (number<0) {
+                negativeCount++;
+            }
+
+            if (negativeCount >= 2) {
+                System.out.println(true);
+                break;
+            }
+        }
+
+        System.out.println(false);
+    }
+
+    public void taskThree() {
+        int n = this.scr.nextInt();
+        int arr1[] = fillArray(n);
+        int arr2[] = fillArray(n);
+        int countEquals = 0;
+
+        for (int i=0; i<n; i++) {
+            if (arr1[i]==arr2[i]) {
+                countEquals++;
+            }
+        }
+
+        System.out.println(countEquals==n?true:false);
+    }
+
+    public void taskFour() {
+        int n = scr.nextInt();
+        int[] arr = fillArray(n);
+        int[] newArr = copyArray(arr);
+
+        for (int i=0; i<n; i++) {
+            newArr[i] = newArr[i]>0?newArr[i]:0;
+        }
+
+        printArrayWithoutBorders(newArr);
+    }
+
+    public void taskFive() {
+        int n = scr.nextInt();
+        int[] arr = fillArray(n);
+
+        for (int i=0; i<n; i++) {
+            // int fakeNumber = ((i+1)==n?0:(i+1));
+
+            // arr[i] = arr[fakeNumber];
+        }
+
+        printArrayWithoutBorders(arr);
+    }
 
     public void taskSix() {}
 
