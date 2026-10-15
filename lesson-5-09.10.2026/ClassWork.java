@@ -74,6 +74,18 @@ class TaskManager {
         return arr;
     }
 
+    public int[][] fillArray(int m, int n) {
+        int[][] arr = new int[m][n];
+
+        for (int i=0; i<m; i++) {
+            for (int j=0; j<n; j++) {
+                arr[i][j] = scr.nextInt();
+            }
+        }
+
+        return arr;
+    }
+
     public int[] copyArray(int[] arr) {
         int[] newArr = new int[arr.length];
         
@@ -87,6 +99,16 @@ class TaskManager {
     public void printArrayWithoutBorders (int[] arr) {
         for (int i=0; i<arr.length; i++) {
             System.out.print(arr[i] + (i+1==arr.length?"":" "));
+        }
+    }
+
+    public void printArrayWithoutBorders (int[][] arr) {
+        for (int i=0; i<arr.length; i++) {
+            for (int j=0; j<arr[i].length; j++) {
+                System.out.print(arr[i][j] + (j+1==arr[i].length?"":" "));
+            }
+
+            System.out.println();
         }
     }
 
@@ -149,21 +171,107 @@ class TaskManager {
     public void taskFive() {
         int n = scr.nextInt();
         int[] arr = fillArray(n);
+        int lastValue = arr[n-1];
 
-        for (int i=0; i<n; i++) {
-            // int fakeNumber = ((i+1)==n?0:(i+1));
-
-            // arr[i] = arr[fakeNumber];
+        for (int i=n-1; i>=0; i--) {
+            arr[i] = i!=0?arr[i-1]:lastValue;
         }
 
         printArrayWithoutBorders(arr);
     }
 
-    public void taskSix() {}
+    public void taskSix() {
+        int m = scr.nextInt();
+        int n = scr.nextInt();
+        int[][] arr = fillArray(m, n);
+        int[] sumRows = new int[m];
+        int[] sumColumns = new int[n];
 
-    public void taskSeven() {}
+        for (int i=0; i<m; i++) {
+            for (int j=0; j<n; j++) {
+                sumRows[i] += arr[i][j];
+            }
+        }
 
-    public void taskEight() {}
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<m; j++) {
+                sumColumns[i] += arr[j][i];
+            }
+        }
 
-    public void taskNine() {}
+        System.out.print("Суммы строк: ");
+        printArrayWithoutBorders(sumRows);
+
+        System.out.print("\nСуммы столбцов: ");
+        printArrayWithoutBorders(sumColumns);
+
+        System.out.println();
+    }
+
+    public void taskSeven() {
+        int m = scr.nextInt();
+        int n = scr.nextInt();
+        int[][] arr = fillArray(m, n);
+        int[] maxRows = new int[m];
+        int[] maxColumns = new int[n];
+
+        for (int i=0; i<m; i++) {
+            maxRows[i] = getMaxValue(arr[i]);
+        }
+
+        for (int i=0; i<m; i++) {
+            maxColumns[i] = arr[0][i];
+
+            for (int j=0; j<n; j++) {
+                maxColumns[i] = maxColumns[i]<arr[j][i]?arr[j][i]:maxColumns[i];
+            }
+        }
+
+        System.out.print("Максимумы строк: ");
+        printArrayWithoutBorders(maxRows);
+
+        System.out.print("\nМаксимумы столбцов: ");
+        printArrayWithoutBorders(maxColumns);
+
+        System.out.println();
+    }
+
+    public void taskEight() {
+        int n = scr.nextInt();
+        int[][] arr = fillArray(n, n);
+        boolean isDiag = true;
+
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<n; j++) {
+                if (i!=j && arr[i][j] != 0) {
+                    isDiag = false;
+                }
+
+                if (!isDiag) {
+                    break;
+                }
+            }
+
+            if (!isDiag) {
+                break;
+            }
+        }
+
+        System.out.println(isDiag);
+    }
+
+    public void taskNine() {
+        int m = scr.nextInt();
+        int n = scr.nextInt();
+        int[][] oldArr = fillArray(m, n);
+        int[][] newArr = new int[n][m];
+
+        for (int i=0; i<m; i++) {
+            for (int j=0; j<n; j++) {
+                newArr[j][i] = oldArr[i][j];
+            }
+        }
+
+        printArrayWithoutBorders(newArr);
+    }
 }
