@@ -80,6 +80,20 @@ class TaskManager {
         return flag;
     }
 
+    public boolean isPalindrom(int x) {
+        int ogNumber = x;
+        int newNumber = 0;
+        int currentNumber;
+
+        while (x>0) {
+            currentNumber = x%10;
+            x/=10;
+            newNumber = newNumber*10 + currentNumber;
+        }
+
+        return ogNumber==newNumber;
+    }
+
     public int getSumDig(int x) {
         int result = 0;
 
@@ -248,14 +262,72 @@ class TaskManager {
     }
 
     public void taskNine() {
+        int n = scr.nextInt();
+        int[][] arr = fillArray(n, n);
+        int result = 0;
 
+        for (int i=0; i<n; i++) {
+            if (i==0 | i==n-1) {
+                for (int j=0; j<n; j++) {
+                    result += arr[i][j];
+                }
+            } else {
+                result += arr[i][0] + arr[i][n-1];
+            }
+        }        
+
+        System.out.print("Результат: " + result);
+        System.out.println();
     }
 
     public void taskTen() {
-        
+        int n = scr.nextInt();
+        int[][] arr = new int[n][n];
+        int fakeI;
+        int left;
+        int center;
+
+        for (int i=0; i<n; i++) {
+            fakeI = i<=n/2?i+1:n-i;
+            center = fakeI*2-1;
+            left = (n-center)/2-1;
+
+            for (int j=0; j<n; j++) {
+                if (j<=left) {
+                    arr[i][j] = 0;
+                } else if (j <= left+center) {
+                    arr[i][j] = 1;
+                } else {
+                    arr[i][j] = 0;
+                }
+            }
+        }
+
+        printWithoutBorders(arr);
     }
 
     public void taskEleven() {
-        
+        int m = scr.nextInt();
+        int n = scr.nextInt();
+        int[][] arr = fillArray(n, m);
+        boolean isCorrect = true;
+        int count;
+
+        for (int i=0; i<m; i++) {
+            count = 0;
+
+            for (int j=0; j<n; j++) {
+                if (isPalindrom(arr[i][j])) {
+                    count++;
+                } if (count>1) break;
+            }
+
+            if (count!=1) {
+                isCorrect = false;
+                break;
+            }
+        }
+
+        System.out.println(isCorrect);
     }
 }
