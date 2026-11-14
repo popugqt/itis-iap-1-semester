@@ -1,20 +1,12 @@
 public class Pet {
-    private String name;
+    private final String name;
     private int energy;
     private int mood;
 
     public Pet(String name, int energy, int mood) {
         this.name = name;
-        this.energy = energy;
-        this.mood = mood;
-
-        if (energy < 0 || energy > 100) {
-            throw new Error("Энергия должна быть от 0 до 100");
-        }
-        
-        if (mood < 0 || mood > 100) {
-            throw new Error("Настроение должно быть от 0 до 100");
-        }
+        setEnergy(energy);
+        setMood(mood);
     }
 
     public Pet(String name, int energy) {
@@ -25,14 +17,20 @@ public class Pet {
         this(name, 100);
     }
 
-    private Pet() {}
-
     public String getName() {
         return name;
     }
 
     public int getEnergy() {
         return energy;
+    }
+
+    public void setEnergy(int newEnergy) {
+        energy = newEnergy>100?100:(newEnergy<0?0:newEnergy);
+    }
+    
+    public void setMood(int newMood) {
+        mood = newMood>100?100:(newMood<0?0:newMood);
     }
 
     public int getMood() {
@@ -59,11 +57,7 @@ public class Pet {
         }
 
         energy -= 10;
-        mood += 5;
-
-        if (mood > 100) {
-            mood = 100;
-        }
+        setMood(mood+5);
 
         return String.format(
             "Вы поиграли с %s!%n%nEnergy -> %s%nMood -> %s",
@@ -74,11 +68,7 @@ public class Pet {
     }
 
     public String rest() {
-        energy += 20;
-
-        if (energy > 100) {
-            energy = 100;
-        }
+        setEnergy(energy+20);
 
         return String.format(
             "%s отдохнул!%n%nEnergy -> %s", 
@@ -87,11 +77,7 @@ public class Pet {
     }
 
     public String giveTreat() {
-        mood += 10;
-
-        if (mood > 100) {
-            mood = 100;
-        }
+        setMood(mood+10);
         
         return String.format(
             "%s скушал вкусняшку!%n%nMood -> %s", 
