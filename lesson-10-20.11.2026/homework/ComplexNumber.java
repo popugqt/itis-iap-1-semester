@@ -28,6 +28,10 @@ public class ComplexNumber {
     public ComplexNumber multNumber(double x) {}
 
     public void multNumber2(double x) {}
+    
+    public ComplexNumber mult(ComplexNumber num) {}
+
+    public void mult2(ComplexNumber num) {}
 
     public ComplexNumber div(ComplexNumber num) {}
 
