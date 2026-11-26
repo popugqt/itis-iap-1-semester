@@ -251,17 +251,14 @@ public class Main {
         Matrix2x2 invCheck = m3.mult(inv);
         print(invCheck);
         
-        Matrix2x2 m11 = new Matrix2x2(2, 4, 6, 8);
-        print(m11.equivalentDiagonal());
+        // Matrix2x2 m11 = new Matrix2x2(2, 4, 6, 8);
+        // print(m11.equivalentDiagonal());
         
-        Matrix2x2 m12 = new Matrix2x2(0, 0, 0, 0);
-        print(m12.equivalentDiagonal());
+        // Matrix2x2 m12 = new Matrix2x2(0, 0, 0, 0);
+        // print(m12.equivalentDiagonal());
         
         Vector2D v = new Vector2D(1, 2);
         Vector2D result = m3.multVector(v);
         print(result);
-        
-        Matrix2x2 singular = new Matrix2x2(1, 2, 2, 4);
-        print(singular.inverseMatrix());
     }
 }
