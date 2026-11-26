@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 
 public class MyMath {
-    public static final double PI = 3.14;
     private static final double TOLERANCE = 0.0001; 
 
     public static double sqrt(double c) {
