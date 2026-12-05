@@ -32,25 +32,25 @@ public class Vector2D {
 
     
     public Vector2D add(Vector2D vector) {
-        return new Vector2D(x+vector.x, y+vector.y);
+        return new Vector2D(getX()+vector.getX(), getY()+vector.getY());
     }
 
     public void add2(Vector2D vector) {
-        x += vector.x;
-        y += vector.y;
+        x += vector.getX();
+        y += vector.getY();
     }
 
     public Vector2D sub(Vector2D vector) {
-        return new Vector2D(x-vector.x, y-vector.y);
+        return new Vector2D(getX()-vector.getX(), y-vector.getY());
     }
 
     public void sub2(Vector2D vector) {
-        x -= vector.x;
-        y -= vector.y;
+        x -= vector.getX();
+        y -= vector.getY();
     }
 
     public Vector2D mult(double c) {
-        return new Vector2D(x*c, y*c);
+        return new Vector2D(getX()*c, getY()*c);
     }
 
     public void mult2(double c) {
@@ -59,11 +59,11 @@ public class Vector2D {
     }
 
     public double length() {
-        return MyMath.sqrt(MyMath.pow(x, 2) + MyMath.pow(y, 2));
+        return MyMath.sqrt(MyMath.pow(getX(), 2) + MyMath.pow(getY(), 2));
     }
 
     public double scalarProduct(Vector2D vector) {
-        return x*vector.x+y*vector.y;
+        return getX()*vector.getX()+getY()*vector.getY();
     }
 
     public double cos(Vector2D vector) {
@@ -71,10 +71,10 @@ public class Vector2D {
     }
 
     public boolean equals(Vector2D vector) {
-        return x == vector.x && y == vector.y;
+        return getX() == vector.getX() && getY() == vector.getY();
     }
 
     public String toString() {
-        return String.format("Vector2D(x=%.4f, y=%.4f)", x, y);
+        return String.format("Vector2D(x=%.4f, y=%.4f)", getX(), getY());
     }
 }
