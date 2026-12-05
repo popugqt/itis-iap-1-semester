@@ -1,14 +1,14 @@
     public class Matrix2x2 {
         private double[][] data;
-        private int height = 2;
-        private int width = 2;
+        private int height;
+        private int width;
         
     
         public Matrix2x2() {
             this(0);
         }
-    
-        public Matrix2x2(double x) {
+
+        public Matrix2x2(double x, int height, int width) {
             data = new double[height][width];
     
             for (int i=0; i<height; i++) {
@@ -16,6 +16,17 @@
                     data[i][j] = x;
                 }
             }
+
+            this.height = height;
+            this.width = width;
+        }
+
+        public Matrix2x2(double x, int size) {
+            this(x, size, size);
+        }
+    
+        public Matrix2x2(double x) {
+            this(x, 2, 2);
         }
     
         public Matrix2x2(double[][] arr) {
@@ -31,12 +42,8 @@
             }
         }
     
-        public Matrix2x2(double a, double b, double c, double d) {
-            if (height != 2 || width != 2) {
-                throw new Error("(._. )");
-            }
-            
-            data = new double[][]{{a,b},{c,d}};
+        public Matrix2x2(double a, double b, double c, double d) {  
+            this(new double[][]{{a,b},{c,d}});
         }
         
     
