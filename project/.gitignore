@@ -1,5 +1,4 @@
 out/
-target
 *.class
-libs/
 *.jar
+.vscode/

@@ -1,0 +1,1 @@
+(https://github.com/popugqt/escapecodes)[модуль для удобной работы с ANSI escape-последовательностями]
